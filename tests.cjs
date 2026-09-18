@@ -1,7 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),L=require('./learning.js');
-const ctx={window:{}};for(const file of ['source-data.js','palace-data.js'])vm.runInNewContext(fs.readFileSync(__dirname+'/'+file,'utf8'),ctx);
+const ctx={window:{}};for(const file of ['source-data.js','storybook.js','palace-data.js'])vm.runInNewContext(fs.readFileSync(__dirname+'/'+file,'utf8'),ctx);
 const {questions,rooms,cueCount}=ctx.window.PALACE,source=ctx.window.EXAM_DATA;
 assert.equal(questions.length,216);assert.equal(cueCount,216);assert.equal(new Set(questions.map(q=>q.id)).size,216);
+assert.equal(new Set(questions.map(q=>q.room+' / '+q.location)).size,216,'Every question needs a distinct spatial address');
+for(const room of rooms){const book=ctx.window.STORYBOOK[room.id];assert.equal(book.chapters.length,3);assert.equal(book.landmarks.length,6);assert(fs.existsSync(__dirname+'/'+book.image));for(let i=0;i<6;i++){const group=questions.filter(q=>q.room===room.id&&q.landmarkIndex===i);assert(group.length>0&&group.length<=9,room.id+' stop '+i);assert.equal(new Set(group.map(q=>q.anchorIndex)).size,group.length);for(const q of group)assert(ctx.window.MEMORY_ANCHORS[q.anchorIndex]);}for(const c of book.chapters)assert(c.landmark>=0&&c.landmark<6);}
 for(const q of questions){assert(rooms.some(r=>r.id===q.room));assert(q.memory.length>30);assert(q.core.length>5);assert(q.trap.length>5);assert(q.exceptionText.length>5);assert.equal(q.prompt,source.questions.find(s=>s.id===q.id).prompt);for(const im of q.images||[])assert(fs.existsSync(__dirname+'/'+im.src));for(const key of q.sources||[])assert(source.sources[key],q.id+' missing source '+key);}
 const belt=questions.find(q=>q.id==='dk1-18');assert.deepEqual(Array.from(belt.correct),[1,2,4]);
 const now=new Date('2026-09-18T12:00:00Z').getTime();

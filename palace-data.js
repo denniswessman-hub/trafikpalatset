@@ -230,10 +230,12 @@ quick2-45|En förebyggande hand tar tillfälligt nycklarna vid konkret risk. Bes
 `;
  const cue=Object.fromEntries(scenes.trim().split('\n').map(x=>{const i=x.indexOf('|');return [x.slice(0,i),x.slice(i+1)];}));
  function roomFor(q){const c=q.category.toLowerCase();if(q.exam==='quickquiz2'&&!/rattfylleri|olovlig/.test(c))return 'report';if(/rattfylleri|tbl 4/.test(c))return 'sober';if(/vikter|släp/.test(c))return 'weight';if(/behörighet|olovlig|tbl 3/.test(c))return 'license';if(/körförbud|registrering|saluvagn|skatt|ingripande|regelverk/.test(c))return 'garage';if(/ordningsbot|förutsättningar|blankett|godkännande|utredning|bevisning/.test(c))return 'report';if(/strategi|beteende|taxi/.test(c))return 'strategy';if(/trafikbrott|tbl/.test(c))return 'risk';return 'road';}
- const places=['vid dörren','på vänstra hyllan','i fönstret','på bordet','vid stolen','på mattan','framför spegeln','vid klockan','på skåpet','vid utgången'];
  const used={};
+ const counts={};for(const q of window.EXAM_DATA.questions){const id=roomFor(q);counts[id]=(counts[id]||0)+1;}
  const questions=window.EXAM_DATA.questions.map(q=>{
    const room=roomFor(q),index=used[room]||0;used[room]=index+1;
+   const landmarkIndex=Math.floor(index*6/counts[room]),anchorIndex=index-Math.ceil(landmarkIndex*counts[room]/6);
+   const landmark=window.STORYBOOK[room].landmarks[landmarkIndex],anchor=window.MEMORY_ANCHORS[anchorIndex];
    const correct=q.correct||[0];
    const choiceAnswer=q.choices?.length?correct.map(i=>q.choices[i]).join('\n'):'';
    let core=q.exam.startsWith('quick')?choiceAnswer:q.answer;
@@ -241,7 +243,7 @@ quick2-45|En förebyggande hand tar tillfälligt nycklarna vid konkret risk. Bes
    const sentences=q.answer.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)||[q.answer];
    const boundary=sentences.filter(s=>/undantag|däremot|dock|inte |endast|förutsätt|om |men |krävs|saknas/.test(s)).join(' ').trim();
    const trap=q.change||sentences.filter(s=>/inte |skilj|blanda|saknas|däremot|dock|utan |endast/.test(s)).slice(-2).join(' ').trim()||'Svara på just den situation som beskrivs. Förklara varför ditt svar gäller och vilka uppgifter det bygger på.';
-   return {...q,room,station:index+1,location:`${places[index%10]} · varv ${Math.floor(index/10)+1}`,memory:cue[q.id]||`Placera ${q.title.toLowerCase()} ${places[index%10]}.`,core,exceptionText:boundary||'Inget särskilt undantag är beskrivet i just detta svar. Det betyder inte att regeln saknar undantag.',trap,checks:(q.checkpoints||[]).filter(p=>!/^.*(?:§|FDEF|TSFS)\.?$/.test(p))};
+   return {...q,room,station:index+1,landmarkIndex,anchorIndex,landmark:landmark.name,anchor:anchor.name,location:`${landmark.name} → ${anchor.name}`,memory:cue[q.id],core,exceptionText:boundary||'Inget särskilt undantag är beskrivet i just detta svar. Det betyder inte att regeln saknar undantag.',trap,checks:(q.checkpoints||[]).filter(p=>!/^.*(?:§|FDEF|TSFS)\.?$/.test(p))};
  });
- return {rooms,questions,cueCount:Object.keys(cue).length,version:'1.0.0'};
+ return {rooms,questions,cueCount:Object.keys(cue).length,version:'1.1.0'};
 })();
