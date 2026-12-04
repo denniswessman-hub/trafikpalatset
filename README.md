@@ -10,7 +10,7 @@ En separat studiewebbplats för trafiktentan: berättelser, ett minnespalats med
 - Inga krav på exakta paragrafnummer. Inga automatiska tentapoäng.
 - Framsteg lagras lokalt i webbläsaren. Säkerhetskopior kan exporteras; import återställer resultat och egna minnesbilder men behåller pågående pass.
 
-Källbank: https://denniswessman-hub.github.io/trafiktenta-vaxjo/ hämtad 2026-09-18. Källans frågor, svar och bilder är bevarade. Minnesbilderna är påhittade pedagogiska stöd, inte sakuppgifter. Ursprungsmallar och rättsliga förtydliganden visas separat. Ingen ny fullständig rättsgranskning av alla frågor har gjorts. Se källförklaring i webbplatsen.
+Källbank: https://github.com/denniswessman-hub/trafiktenta-vaxjo/tree/7504adebdcd89a4975659863cd98c9fa22398bb6 hämtad 2026-09-18. Källans frågor, svar och bilder är bevarade. Minnesbilderna är påhittade pedagogiska stöd, inte sakuppgifter. Ursprungsmallar och rättsliga förtydliganden visas separat. Ingen ny fullständig rättsgranskning av alla frågor har gjorts. Se källförklaring i webbplatsen.
 
 Fördelningen 20/30/50 presenteras som en studierutin (2 min berättelse, 3 min placering, 5 min återkallning), inte som en uppmätt metodgaranti. Ingen koppling till eller medverkan av Jonas von Essen påstås.
 
